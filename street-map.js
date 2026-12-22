@@ -166,7 +166,10 @@ function streetMap(card, row, initialFilter=0) {
     button.onclick=()=>{
       root.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
       filter=i;draw()
-      if((i===1||i===2)&&saved.has(row))saved.set(row,i)
+      if((i===1||i===2)&&saved.has(row)){
+        saved.set(row,i)
+        updateSelection()
+      }
     }
     root.querySelector('.filters').append(button)
   })

@@ -16,19 +16,38 @@ function crossing(row) {
 function updateSelection() {
   openBrief.disabled = !saved.size
   statusLine.textContent = saved.size ? saved.size+' saved for this briefing' : 'Choose a crossing below to get started.'
+  const quick=document.getElementById('quickBrief')
+  quick.hidden=!saved.size
+  quick.textContent='View briefing ('+saved.size+')'
   const list = document.getElementById('chosen')
   list.replaceChildren()
-  for (const [row] of saved) {
+  for (const [row,focus] of saved) {
+    const entry=document.createElement('div')
+    entry.className='saved-row'
+    const name=document.createElement('strong')
+    name.textContent=crossing(row)
+    const topic=document.createElement('select')
+    topic.setAttribute('aria-label','Briefing topic for '+crossing(row))
+    for(const [id,label] of [[1,'Left turns'],[2,'Following or stopped traffic']]){
+      if(row[id+4])topic.add(new Option(label+' ('+row[id+4]+')',id,false,focus===id))
+    }
+    topic.onchange=()=>{
+      saved.set(row,Number(topic.value))
+      const card=[...document.querySelectorAll('.save-place')].find(b=>b.place===row)?.parentElement
+      card?.querySelector('[data-pattern="'+topic.value+'"]')?.click()
+    }
     const remove = document.createElement('button')
     remove.type='button'
-    remove.textContent=crossing(row)+' ×'
+    remove.textContent='Remove'
     remove.setAttribute('aria-label','Remove '+crossing(row))
     remove.onclick=()=>{saved.delete(row);updateSelection()}
-    list.append(remove)
+    entry.append(name,topic,remove)
+    list.append(entry)
   }
   document.querySelectorAll('.save-place').forEach(button=>{
     const added=saved.has(button.place)
     button.setAttribute('aria-pressed',String(added))
+    button.parentElement.querySelector('.saved-topic').textContent=added?'In your briefing · '+(saved.get(button.place)===1?'Left turns':'Following or stopped traffic'):''
     button.textContent=added?'Remove from briefing':'+ Add to briefing'
   })
 }
@@ -45,7 +64,9 @@ function addChoice(card,row) {
     }
     updateSelection()
   }
-  card.append(button)
+  const note=document.createElement('small')
+  note.className='saved-topic'
+  card.append(button,note)
 }
 function buildBrief() {
   if(!saved.size)return
@@ -90,6 +111,7 @@ function buildBrief() {
   window.scrollTo(0,0)
   document.getElementById('editBrief').focus({preventScroll:true})
 }
+document.getElementById('quickBrief').onclick=buildBrief
 openBrief.onclick=buildBrief
 document.getElementById('editBrief').onclick=()=>{
   brief.hidden=true;builder.hidden=false;sheets.replaceChildren()
@@ -104,6 +126,7 @@ document.getElementById('makeResponse').onclick=()=>{
   const interest=document.getElementById('interest').value
   const response=document.getElementById('response')
   response.hidden=false
-  response.value='Greater Austin practice briefing feedback — '+interest+'\nWhat would make this worth paying for? '
+  const tried=document.getElementById('tried').value
+  response.value=['Greater Austin practice briefing',tried,interest,'What worked or got in the way? '].filter(Boolean).join('\n')
   response.focus()
 }

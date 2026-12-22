@@ -51,6 +51,12 @@
  .conversation{padding:10px;margin:10px 0}
  .conversation blockquote{font-size:16pt}
 }
+.saved-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #b5ccbf}
+.saved-row strong{flex:1 1 240px;font-size:14px}
+.saved-row select{max-width:100%;min-width:0;padding:8px;border:1px solid #85998d;background:white;font:14px system-ui;border-radius:6px}
+.saved-topic{display:block;color:#12554b;font-weight:600}
+#quickBrief{position:sticky;bottom:10px;display:block;margin:14px auto;background:#123e39;color:white;border:2px solid white;box-shadow:0 3px 12px #123e3933;border-radius:24px;font:600 16px system-ui;padding:12px 24px;z-index:2}
+#offer button:disabled{opacity:.55;cursor:default}
 </style>
 <body><nav aria-label="Demo" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;background:#123e39;padding:12px;font:600 15px system-ui"><a style="color:white" href="index.html">Practice guide</a><a style="color:white" href="practice-coverage.html">Build a briefing</a><a style="color:white" href="practice-conversation.html">Try the map conversation</a><a style="color:white" href="local-practice-explainer.html">Watch the video</a></nav><main>
 <header>Greater Austin / Local Practice Plan</header>
@@ -59,14 +65,14 @@
 <p>Try five sample crossings in Austin and Round Rock. Search by city to see the choices. At home, open the map and ask what they noticed the last time you drove there.</p>
 <label for="place">Search by city, county or street</label>
 <input id="place" type="search" placeholder="Try Austin or Round Rock" autocomplete="off">
-<small>Sample locations are rounded to roughly 100 metres. Search stays on this page.</small>
+<small>Sample locations are rounded to roughly 100 metres. Search stays on this page.</small><p><a href="sample-briefing.pdf">See a finished two-page briefing (PDF)</a></p>
 <div id="examples" hidden>Try a crossing <button type="button">Riverside &amp; Willow Creek</button><button type="button">Greenlawn &amp; Dell</button></div>
 <div id="tray" hidden>
 <p>Add a crossing to save its most common featured pattern. Choose a left-turn or following filter to change the topic. Search again to add more places.</p>
 <div id="chosen"></div>
 <button id="openBrief" disabled>View &amp; print briefing</button>
 <small id="selection" role="status"></small>
-<small>Your choices stay in this tab until you reload or close it.</small>
+<small>Save a PDF before leaving. Reloading or closing this tab clears your choices.</small>
 </div>
 <p role="status" id="result">Try the Austin conversation below.</p>
 <article id="sample"><a href="practice-conversation.html">
@@ -80,6 +86,7 @@
 <p>The briefing is limited to the five examples above. A city or county listed here doesn’t mean we have a guide for every street.</p>
 <ul id="places"></ul>
 </section>
+<button id="quickBrief" hidden></button>
 <footer>Preview · The Austin example uses city crash reports from 2010–2024, covering all ages. Reported locations are approximate. Choose your own practice setting. Texas-certified instructor review is pending.</footer>
 </div>
 <div id="brief" hidden>
@@ -87,8 +94,10 @@
 <br><small>Choose Save as PDF in the print dialog. Each crossing gets its own page.</small></div>
 <div id="sheets"></div>
 <section id="offer">
-<h2>Would you use this again?</h2>
-<p>Imagine a downloadable guide with maps and conversation prompts for the streets you practice on. This is a proposed offer. There’s nothing to purchase today.</p>
+<h2>How did it go?</h2>
+<label for="tried">What have you tried so far?</label>
+<select id="tried"><option value="">Choose an answer (optional)</option><option>I looked through the preview.</option><option>I saved or printed a briefing.</option><option>I used a question with my teen.</option><option>My teen and I compared what we noticed after a trip.</option></select>
+<p>Imagine a one-time download covering the streets you practice on, with a map for each crossing, questions to start the conversation and follow-ups for the next drive. You could check coverage before paying. This is a proposal. Nothing is for sale today.</p>
 <label for="interest">Would you pay for a guide covering your own crossings?</label>
 <select id="interest"><option value="" selected disabled>Choose your answer</option><option>I would pay for this guide.</option><option>It depends on the price or coverage.</option><option>I would only use the free example.</option><option>This would not help my family.</option></select>
 <button id="makeResponse" disabled>Draft my feedback</button>
@@ -122,7 +131,7 @@ function tokens(value){
 const indexed=patterns.map(row=>({row,terms:tokens(row.slice(0,4).join(' ')+' county')}))
 let limit=6
 function showPatterns(words){
- const results=words.length?indexed.filter(({terms})=>words.every(w=>terms.some(t=>t.startsWith(w)))):[]
+ const results=words.length?indexed.filter(({terms})=>words.every(w=>terms.some(t=>t.startsWith(w)))):(window.sampleMode?indexed:[])
  byId('patterns').hidden=!results.length
  byId('more').hidden=limit>=results.length
  byId('hits').textContent=results.length+' matching street '+(results.length===1?'pair':'pairs')
@@ -140,7 +149,7 @@ function showPatterns(words){
   const mapSlot=document.createElement('div')
   card.append(mapSlot)
   card.addEventListener('toggle',()=>{
-    if(card.open && !card.querySelector('.street-map')) streetMap(mapSlot,row)
+    if(card.open && !card.querySelector('.street-map')) streetMap(mapSlot,row,saved.get(row)||0)
   })
   if(!row[7] && left>=5)line(left+' describe opposing vehicles, one going straight and one turning left. Ask your teen, “When we were there, what was hard to judge about the car coming toward us?”')
   if(!row[7] && following>=5)line(following+' describe a rear-end or straight-versus-stopped collision. Ask your teen, “When we were there, what was the first clue that traffic ahead was slowing?”')
