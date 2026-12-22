@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find a familiar turn · Greater Austin Local Practice</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ec;color:#183631;font:17px/1.55 system-ui;margin:0}main{max-width:880px;padding:30px 5%;margin:auto}header{font:bold 12px system-ui;letter-spacing:.13em;text-transform:uppercase;border-bottom:2px solid;padding-bottom:18px}h1,h2{font:normal clamp(34px,6vw,52px)/1.1 Georgia;margin:28px 0 14px}h2{font-size:26px}label{font-weight:bold}input{display:block;width:100%;border:1px solid #52776b;border-radius:6px;padding:13px;font:inherit;margin:8px 0}a{color:inherit}article{background:#124940;color:white;border-radius:10px;overflow:hidden}article a{display:grid;grid-template-columns:42% auto;align-items:center;text-decoration:none}img{width:100%;display:block}article div{padding:22px}article strong{display:block;font:26px Georgia;margin:10px 0}article u{color:#f4d18c}small{font-size:14px}ul{padding:0;display:flex;flex-wrap:wrap;gap:8px;list-style:none}li{background:#e2ebe3;padding:5px 10px;border-radius:4px}footer{font-size:14px;border-top:1px solid #78958b;padding-top:15px;margin-top:28px}@media(max-width:650px){article a{grid-template-columns:1fr}}
+</style>
+<body><nav aria-label="Demo" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;background:#123e39;padding:12px;font:600 15px system-ui"><a style="color:white" href="index.html">Practice guide</a><a style="color:white" href="practice-coverage.html">Find your area</a><a style="color:white" href="practice-conversation.html">Try the map conversation</a><a style="color:white" href="local-practice-explainer.html">Watch the video</a></nav><main>
+<header>Greater Austin / Local Practice Plan</header>
+<h1>Where do you practice?</h1>
+<p>Look for a turn your teen remembers. Use a local crash map to start a conversation at home, then ask what they noticed the last time you drove there.</p>
+<label for="place">Search by city, county or street</label>
+<input id="place" type="search" placeholder="Try Willow Creek or Round Rock" autocomplete="off">
+<small>Search stays on this page. No home address needed.</small>
+<p role="status" id="result">One conversation is available to try.</p>
+<article id="sample"><a href="practice-conversation.html">
+<img src="local-experience-riverside-willow-creek.svg" alt="Map of the Austin intersection">
+<div><small>Austin · Left turns · 5 minutes</small><strong>East Riverside Drive &amp; Willow Creek Drive</strong>
+<p>One car goes straight. The other turns left. Where do their paths cross?</p>
+<u>Open the free conversation →</u></div></a></article>
+<section id="areas">
+<h2>Where we’ve collected records</h2>
+<p>We’re checking locations before adding more conversations. A city or county listed here doesn’t mean we have a guide for every street.</p>
+<ul id="places"></ul>
+</section>
+<footer>Preview · The Austin example uses city crash reports from 2010–2024, covering all ages. Reported locations are approximate. Choose your own practice setting. Texas-certified instructor review is pending.</footer>
+</main>
+<script>
+const towns='Austin|Bastrop|Bee Cave|Buda|Cedar Park|Dripping Springs|Elgin|Georgetown|Hutto|Jarrell|Jonestown|Kyle|Lago Vista|Lakeway|Leander|Liberty Hill|Lockhart|Luling|Manor|Marble Falls|Pflugerville|Rollingwood|Round Rock|San Marcos|Sunset Valley|Taylor|West Lake Hills|Wimberley'.split('|')
+const names=towns.concat(['Bastrop','Burnet','Caldwell','Hays','Travis','Williamson'].map(n=>n+' County'))
+const byId=id=>document.getElementById(id)
+function render(){
+ const words=byId('place').value.toLowerCase().match(/[a-z0-9]+/g)||[]
+ const matches=name=>words.every(word=>name.toLowerCase().split(' ').some(part=>part.startsWith(word)))
+ const found=matches('Austin Travis County East Riverside Drive Willow Creek Drive')
+ const selected=names.filter(matches)
+ byId('sample').hidden=!found
+ byId('areas').hidden=!selected.length
+ byId('places').replaceChildren(...selected.map(name=>{const li=document.createElement('li');li.textContent=name;return li}))
+ byId('result').textContent=found?'One conversation is available to try.':selected.length?'We have records for this area. No conversation is available here yet.':'No matching conversation or area. Try a city name or clear the search to see all places.'
+}
+byId('place').addEventListener('input',render)
+render()
+</script>
+</html>

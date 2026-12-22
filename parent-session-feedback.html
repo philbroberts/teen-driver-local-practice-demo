@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Practice Parent Preview Feedback</title>
+<style>
+:root{--ink:#16324a;--muted:#526475;--paper:#fbfaf6;--card:#fff;--line:#d9e0e5;--orange:#dc861f;--teal:#176b70;--soft:#eaf4f3}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}.shell{max-width:760px;margin:auto;padding:34px 20px 70px}h1{font-size:38px;line-height:1.08;margin:8px 0 14px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.lead{font-size:17px;color:var(--muted)}.notice{padding:14px 16px;border-left:4px solid var(--orange);background:#fff4df;font-size:13px;margin:24px 0}.start{display:inline-block;padding:11px 15px;border-radius:9px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}.question{margin:22px 0;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px}.question h2{font-size:18px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 12px}textarea{width:100%;min-height:88px;padding:10px;border:1px solid #8da0ad;border-radius:7px;font:14px Arial,sans-serif;resize:vertical}.options{display:grid;gap:8px}.options label{display:flex;align-items:flex-start;gap:8px;padding:8px;border-radius:7px}.options label:hover{background:var(--soft)}input{margin-top:4px}.submit{width:100%;padding:14px;border:0;border-radius:10px;background:var(--orange);color:#18242d;font-weight:700;font-size:16px;cursor:pointer}.submit:focus,textarea:focus,input:focus{outline:3px solid rgba(23,107,112,.2)}#result{display:none;margin-top:22px;padding:18px;background:var(--soft);border-radius:12px}#result textarea{min-height:260px;background:#fff}.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body><nav aria-label="Demo" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;background:#123e39;padding:12px;font:600 15px system-ui"><a style="color:white" href="index.html">Practice guide</a><a style="color:white" href="practice-coverage.html">Find your area</a><a style="color:white" href="practice-conversation.html">Try the map conversation</a><a style="color:white" href="local-practice-explainer.html">Watch the video</a></nav>
+<main class="shell">
+<div class="eyebrow">Private, local worksheet</div>
+<h1>Parent preview feedback</h1>
+<p class="lead">Review the session as if you were deciding what to do on your next supervised drive. Honest confusion is more useful than polite approval.</p>
+<div class="notice"><strong>Please do not enter identifying information.</strong> Do not include names, teen ages, schools, addresses, routes, or crash histories. This page sends nothing anywhere; it only prepares text you can copy.</div>
+<p><a class="start" href="index.html" target="_blank" rel="noopener">Open the parent preview</a></p>
+<form id="feedbackForm">
+<section class="question"><h2>1. After ten seconds, what did you think this would help you do?</h2><p class="hint">Use your first impression, not the product's exact wording.</p><textarea name="first_impression" required></textarea></section>
+<section class="question"><h2>2. What would you do next if your teen were ready for simple left turns?</h2><textarea name="next_action" required></textarea></section>
+<section class="question"><h2>3. What would you do if you were unsure your teen was ready?</h2><textarea name="unsure_action" required></textarea></section>
+<section class="question"><h2>4. Without reopening the session, which coaching cues do you remember?</h2><p class="hint">Approximate wording is fine.</p><textarea name="cue_recall" required></textarea></section>
+<section class="question"><h2>5. What would make you stop or simplify the session?</h2><textarea name="stop_rule" required></textarea></section>
+<section class="question"><h2>6. What do the 4,844 and 2,071 figures for left turns at intersections mean?</h2><div class="options"><label><input type="radio" name="evidence_meaning" value="composition" required> The first is teen-cohort crashes assigned to that focus; the second is the subset with a reported injury to anyone involved.</label><label><input type="radio" name="evidence_meaning" value="per-mile-risk"> They measure the teen driver’s individual per-mile crash and injury risk.</label><label><input type="radio" name="evidence_meaning" value="location-risk"> They show how dangerous the displayed practice locations are.</label><label><input type="radio" name="evidence_meaning" value="unclear"> I am not sure.</label></div></section>
+<section class="question"><h2>7. How did the local evidence affect you?</h2><div class="options"><label><input type="radio" name="evidence_effect" value="trust" required> Increased my trust without distracting me.</label><label><input type="radio" name="evidence_effect" value="worry"> Made the experience feel worrying or fear-based.</label><label><input type="radio" name="evidence_effect" value="irrelevant"> Felt irrelevant to the practice instructions.</label><label><input type="radio" name="evidence_effect" value="confusing"> Made the product harder to understand.</label></div></section>
+<section class="question"><h2>8. Would you use this before a supervised drive?</h2><div class="options"><label><input type="radio" name="would_use" value="yes" required> Yes</label><label><input type="radio" name="would_use" value="maybe"> Maybe</label><label><input type="radio" name="would_use" value="no"> No</label></div></section>
+<section class="question"><h2>9. What felt confusing, unrealistic, or missing?</h2><textarea name="problems" required></textarea></section>
+<section class="question"><h2>10. What should remain unchanged?</h2><textarea name="keep" required></textarea></section>
+<section class="question"><h2>11. What can ten years of reported crashes show that your own family’s drives cannot?</h2><textarea name="record_perspective" required></textarea></section>
+<section class="question"><h2>12. How would you explain the crash-pattern chart to your teen?</h2><p class="hint">Do not describe a particular road as dangerous or include an address, school, or route name.</p><textarea name="teen_explanation" required></textarea></section>
+<section class="question"><h2>13. After seeing the chart, was it clear how the historical pattern became a focused session?</h2><p class="hint">Tell us what you thought the next action was.</p><textarea name="record_to_session" required></textarea></section>
+<section class="question"><h2>14. What is the difference between the crash-pattern chart and the speed-and-roadway ladder?</h2><p class="hint">Do not include a specific address or route.</p><textarea name="chart_ladder_difference" required></textarea></section>
+<section class="question"><h2>15. What does “accelerate experience without rushing progression” mean to you?</h2><textarea name="experience_acceleration" required></textarea></section>
+<button class="submit" type="submit">Prepare feedback to copy</button>
+</form>
+<section id="result" aria-live="polite"><h2>Feedback prepared</h2><p id="copyStatus">Copy the text below and share it with the product team.</p><textarea id="feedbackText" readonly></textarea><p><button class="submit" id="copyButton" type="button">Copy feedback</button></p></section>
+<p class="small">No response is transmitted or saved by this page.</p>
+</main>
+<script>
+const labels={first_impression:'First impression',next_action:'Next action',unsure_action:'If unsure',cue_recall:'Cue recall',stop_rule:'Stop or simplify',evidence_meaning:'Evidence meaning',evidence_effect:'Evidence effect',would_use:'Would use',problems:'Confusing, unrealistic, or missing',keep:'Keep unchanged',record_perspective:'What the historical record adds',teen_explanation:'How the chart would be explained to a teen',record_to_session:'Clarity from record to session',chart_ladder_difference:'Difference between crash record and roadway-demand ladder',experience_acceleration:'Meaning of experience acceleration'};
+const form=document.getElementById('feedbackForm'),result=document.getElementById('result'),text=document.getElementById('feedbackText'),status=document.getElementById('copyStatus');
+form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form),lines=['LOCAL PRACTICE PARENT PREVIEW FEEDBACK',''];Object.entries(labels).forEach(([key,label])=>lines.push(label+': '+(data.get(key)||''),'') );text.value=lines.join('\n');result.style.display='block';result.scrollIntoView({behavior:'smooth'});});
+document.getElementById('copyButton').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text.value);status.textContent='Copied. You can now paste the response into a message.';}catch(error){text.focus();text.select();status.textContent='Automatic copy was unavailable. The text is selected; use your device’s copy command.';}});
+</script>
+</body>
+</html>
