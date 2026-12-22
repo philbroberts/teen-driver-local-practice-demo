@@ -6,42 +6,163 @@
 <title>Find a familiar turn · Greater Austin Local Practice</title>
 <style>
 *{box-sizing:border-box}body{background:#f5f3ec;color:#183631;font:17px/1.55 system-ui;margin:0}main{max-width:880px;padding:30px 5%;margin:auto}header{font:bold 12px system-ui;letter-spacing:.13em;text-transform:uppercase;border-bottom:2px solid;padding-bottom:18px}h1,h2{font:normal clamp(34px,6vw,52px)/1.1 Georgia;margin:28px 0 14px}h2{font-size:26px}label{font-weight:bold}input{display:block;width:100%;border:1px solid #52776b;border-radius:6px;padding:13px;font:inherit;margin:8px 0}a{color:inherit}article{background:#124940;color:white;border-radius:10px;overflow:hidden}article a{display:grid;grid-template-columns:42% auto;align-items:center;text-decoration:none}img{width:100%;display:block}article div{padding:22px}article strong{display:block;font:26px Georgia;margin:10px 0}article u{color:#f4d18c}small{font-size:14px}ul{padding:0;display:flex;flex-wrap:wrap;gap:8px;list-style:none}li{background:#e2ebe3;padding:5px 10px;border-radius:4px}footer{font-size:14px;border-top:1px solid #78958b;padding-top:15px;margin-top:28px}@media(max-width:650px){article a{grid-template-columns:1fr}}
+.street-map svg{width:100%;background:#f2f5eb;border-radius:8px;display:block;overflow:hidden}
+.street-map circle{cursor:zoom-in}
+.street-map button{font:inherit;cursor:pointer;border:1px solid var(--ink,#52776b);color:var(--ink,#123e39);background:white;border-radius:6px;padding:7px 10px;min-height:40px}
+.street-map button[aria-pressed=true]{color:white;background:var(--ink)}
+.street-map button:disabled{opacity:.5}
+.filters,.map-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-size:15px}
+.map-note{font-size:15px;margin:6px 0}
+.street-map small{overflow-wrap:anywhere}
+.street-map svg{touch-action:none;cursor:grab;max-height:65vh}
+.street-map svg:active{cursor:grabbing}
+.conversation{background:#e7f0e9;border-left:4px solid #186052;padding:16px;margin-bottom:18px}
+.conversation blockquote{font:24px/1.25 Georgia;margin:10px 0}
+.conversation p{margin:0}
+.spread-note{background:#fff3d5;padding:10px}
+#examples button{background:transparent;color:#17584b;font:inherit;border:0;text-decoration:underline;cursor:pointer;padding:8px}
+#cards summary{font-weight:650}
+@media(max-width:530px){.street-map svg{max-height:none}.filters button{flex-grow:1}}
+[hidden]{display:none!important}
+#tray,.brief-actions,#offer{padding:16px;background:#e4ebe2;border-radius:10px;margin:15px 0}
+#tray p{margin:0 0 10px}
+#tray button,.save-place,.brief-actions button,#offer button{padding:11px 14px;font:600 15px system-ui;border:1px solid #14493e;border-radius:6px;background:#14493e;color:white;cursor:pointer;margin:3px 4px 3px 0}
+#tray button:disabled{opacity:.55;cursor:default}
+#tray #chosen button,.save-place[aria-pressed=true],#editBrief{background:white;color:#14493e;font-size:13px}
+#tray small{display:block;margin-top:5px}
+.sheet{background:white;border-top:5px solid #18483f;padding:5%;margin:18px 0}
+.sheet h2{margin:10px 0 0}
+.sheet .location{font-size:14px;margin:3px 0}
+.sheet .folio{font-weight:700;letter-spacing:.08em}
+.brief-map svg{background:#f2f5eb;display:block;width:100%;max-height:385px}
+.sheet .fact{font-weight:600}
+.note{border-bottom:1px solid #81988c;padding-bottom:30px;margin-bottom:14px}
+#offer select,#offer textarea{display:block;width:100%;font:inherit;padding:8px;margin:10px 0}
+@page{size:letter;margin:0.48in}
+@media print{
+ body{background:white;font:11pt/1.34 system-ui;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body>nav,body:has(#brief:not([hidden])) header,.brief-actions,#offer{display:none!important}
+ main{padding:0;max-width:none}
+ .sheet{margin:0;padding:10px 0 0;break-inside:avoid}
+ .sheet+.sheet{break-before:page}
+ .sheet p{margin:8px 0}
+ .sheet small{font-size:9pt}
+ .brief-map svg{height:2.95in}
+ .conversation{padding:10px;margin:10px 0}
+ .conversation blockquote{font-size:16pt}
+}
 </style>
-<body><nav aria-label="Demo" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;background:#123e39;padding:12px;font:600 15px system-ui"><a style="color:white" href="index.html">Practice guide</a><a style="color:white" href="practice-coverage.html">Find your area</a><a style="color:white" href="practice-conversation.html">Try the map conversation</a><a style="color:white" href="local-practice-explainer.html">Watch the video</a></nav><main>
+<body><nav aria-label="Demo" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;background:#123e39;padding:12px;font:600 15px system-ui"><a style="color:white" href="index.html">Practice guide</a><a style="color:white" href="practice-coverage.html">Build a briefing</a><a style="color:white" href="practice-conversation.html">Try the map conversation</a><a style="color:white" href="local-practice-explainer.html">Watch the video</a></nav><main>
 <header>Greater Austin / Local Practice Plan</header>
-<h1>Where do you practice?</h1>
-<p>Look for a turn your teen remembers. Use a local crash map to start a conversation at home, then ask what they noticed the last time you drove there.</p>
+<div id="builder">
+<h1>Build your practice briefing</h1>
+<p>Try five sample crossings in Austin and Round Rock. Search by city to see the choices. At home, open the map and ask what they noticed the last time you drove there.</p>
 <label for="place">Search by city, county or street</label>
-<input id="place" type="search" placeholder="Try Willow Creek or Round Rock" autocomplete="off">
-<small>Search stays on this page. No home address needed.</small>
-<p role="status" id="result">One conversation is available to try.</p>
+<input id="place" type="search" placeholder="Try Austin or Round Rock" autocomplete="off">
+<small>Sample locations are rounded to roughly 100 metres. Search stays on this page.</small>
+<div id="examples" hidden>Try a crossing <button type="button">Riverside &amp; Willow Creek</button><button type="button">Greenlawn &amp; Dell</button></div>
+<div id="tray" hidden>
+<p>Add a crossing to save its most common featured pattern. Choose a left-turn or following filter to change the topic. Search again to add more places.</p>
+<div id="chosen"></div>
+<button id="openBrief" disabled>View &amp; print briefing</button>
+<small id="selection" role="status"></small>
+<small>Your choices stay in this tab until you reload or close it.</small>
+</div>
+<p role="status" id="result">Try the Austin conversation below.</p>
 <article id="sample"><a href="practice-conversation.html">
 <img src="local-experience-riverside-willow-creek.svg" alt="Map of the Austin intersection">
 <div><small>Austin · Left turns · 5 minutes</small><strong>East Riverside Drive &amp; Willow Creek Drive</strong>
 <p>One car goes straight. The other turns left. Where do their paths cross?</p>
 <u>Open the free conversation →</u></div></a></article>
+<section id="patterns" hidden><h2 id="hits"></h2><p>TxDOT CRIS · 2016–2025 · All ages</p><p>These reports name both streets. They may span several crossings or approaches. Counts describe reports with usable locations, not fault or the likelihood of a crash. This demo includes five examples. Map dots are rounded and grouped.</p><div id="cards"></div><button type="button" id="more" style="font:inherit;padding:10px">Show more</button></section>
 <section id="areas">
-<h2>Where we’ve collected records</h2>
-<p>We’re checking locations before adding more conversations. A city or county listed here doesn’t mean we have a guide for every street.</p>
+<h2>Wider research coverage</h2>
+<p>The briefing is limited to the five examples above. A city or county listed here doesn’t mean we have a guide for every street.</p>
 <ul id="places"></ul>
 </section>
 <footer>Preview · The Austin example uses city crash reports from 2010–2024, covering all ages. Reported locations are approximate. Choose your own practice setting. Texas-certified instructor review is pending.</footer>
+</div>
+<div id="brief" hidden>
+<div class="brief-actions"><button id="editBrief">Edit crossings</button><button id="printBrief">Print or save as PDF</button>
+<br><small>Choose Save as PDF in the print dialog. Each crossing gets its own page.</small></div>
+<div id="sheets"></div>
+<section id="offer">
+<h2>Would you use this again?</h2>
+<p>Imagine a downloadable guide with maps and conversation prompts for the streets you practice on. This is a proposed offer. There’s nothing to purchase today.</p>
+<label for="interest">Would you pay for a guide covering your own crossings?</label>
+<select id="interest"><option value="" selected disabled>Choose your answer</option><option>I would pay for this guide.</option><option>It depends on the price or coverage.</option><option>I would only use the free example.</option><option>This would not help my family.</option></select>
+<button id="makeResponse" disabled>Draft my feedback</button>
+<textarea id="response" rows="5" hidden aria-label="Feedback draft"></textarea>
+<p><small>Nothing is submitted. Copy your response to share with whoever sent you the preview. Your selected streets are left out.</small></p>
+</section>
+</div>
 </main>
+<script src="practice-brief.js"></script><script src="street-map.js"></script><script src="local-street-patterns.js"></script>
 <script>
 const towns='Austin|Bastrop|Bee Cave|Buda|Cedar Park|Dripping Springs|Elgin|Georgetown|Hutto|Jarrell|Jonestown|Kyle|Lago Vista|Lakeway|Leander|Liberty Hill|Lockhart|Luling|Manor|Marble Falls|Pflugerville|Rollingwood|Round Rock|San Marcos|Sunset Valley|Taylor|West Lake Hills|Wimberley'.split('|')
 const names=towns.concat(['Bastrop','Burnet','Caldwell','Hays','Travis','Williamson'].map(n=>n+' County'))
 const byId=id=>document.getElementById(id)
+const patterns=window.streetPatterns||[]
+if(patterns.length){
+ byId('tray').hidden=false
+ byId('areas').before(byId('sample'))
+ byId('examples').hidden=false
+ byId('examples').querySelectorAll('button').forEach(button=>button.onclick=()=>{
+   byId('place').value=button.textContent
+   limit=6
+   render()
+   const first=byId('cards').querySelector('details')
+   if(first){first.open=true;first.scrollIntoView({block:'start'})}
+ })
+}
+const aliases={street:'st',drive:'dr',road:'rd',boulevard:'blvd',lane:'ln',avenue:'ave',east:'e',west:'w',north:'n',south:'s'}
+function tokens(value){
+ return (value.toLowerCase().match(/[a-z]+|[0-9]+/g)||[]).map(w=>aliases[w]||w.replace(/^0+(?=.)/,''))
+}
+const indexed=patterns.map(row=>({row,terms:tokens(row.slice(0,4).join(' ')+' county')}))
+let limit=6
+function showPatterns(words){
+ const results=words.length?indexed.filter(({terms})=>words.every(w=>terms.some(t=>t.startsWith(w)))):[]
+ byId('patterns').hidden=!results.length
+ byId('more').hidden=limit>=results.length
+ byId('hits').textContent=results.length+' matching street '+(results.length===1?'pair':'pairs')
+ byId('cards').replaceChildren(...results.slice(0,limit).map(({row})=>{
+  const [city,county,a,b,total,left,following]=row
+  const card=document.createElement('details')
+  card.style.cssText='padding:14px;margin:10px 0;background:white;border-radius:8px'
+  const title=document.createElement('summary')
+  title.style.cursor='pointer'
+  title.textContent=a+' & '+b+' · '+city+', '+county+' COUNTY'
+  card.append(title)
+  const line=text=>{const p=document.createElement('p');p.textContent=text;card.append(p)}
+  line(total+' reports name this pair of streets.')
+  if(row[7])addChoice(card,row)
+  const mapSlot=document.createElement('div')
+  card.append(mapSlot)
+  card.addEventListener('toggle',()=>{
+    if(card.open && !card.querySelector('.street-map')) streetMap(mapSlot,row)
+  })
+  if(!row[7] && left>=5)line(left+' describe opposing vehicles, one going straight and one turning left. Ask your teen, “When we were there, what was hard to judge about the car coming toward us?”')
+  if(!row[7] && following>=5)line(following+' describe a rear-end or straight-versus-stopped collision. Ask your teen, “When we were there, what was the first clue that traffic ahead was slowing?”')
+  if(!row[7])line('Talk at home. Listen first, then share a time you had to make a similar judgment.')
+  return card
+ }))
+ updateSelection()
+ return results.length
+}
 function render(){
  const words=byId('place').value.toLowerCase().match(/[a-z0-9]+/g)||[]
  const matches=name=>words.every(word=>name.toLowerCase().split(' ').some(part=>part.startsWith(word)))
+ const hits=showPatterns(tokens(byId('place').value))
  const found=matches('Austin Travis County East Riverside Drive Willow Creek Drive')
  const selected=names.filter(matches)
  byId('sample').hidden=!found
  byId('areas').hidden=!selected.length
  byId('places').replaceChildren(...selected.map(name=>{const li=document.createElement('li');li.textContent=name;return li}))
- byId('result').textContent=found?'One conversation is available to try.':selected.length?'We have records for this area. No conversation is available here yet.':'No matching conversation or area. Try a city name or clear the search to see all places.'
+ byId('result').textContent=hits?'Open a street pair to see reported locations and a question to ask your teen.':found?'Try the Austin conversation below.':selected.length?'We have records for this area. Try Austin or Round Rock for a sample briefing.':'No matching conversation or area. Try a city name or clear the search to see all places.'
 }
-byId('place').addEventListener('input',render)
+byId('more').addEventListener('click',()=>{limit+=6;render()})
+byId('place').addEventListener('input',()=>{limit=6;render()})
 render()
 </script>
 </html>
